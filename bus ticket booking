@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bus Ticket Booking</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+  /* Animated Gradient Background */
+  @keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #4ca1af, #c4e0e5);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 15px;
+    padding: 3rem 2rem;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    animation: fadeIn 1.5s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+
+  h1 {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    text-align: center;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    color: #d0e7ff;
+  }
+
+  label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 0.6rem;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  input[type="date"] {
+    background-color: #f0f4fc;
+    color: #333;
+  }
+
+  button {
+    margin-top: 2rem;
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1.2rem;
+    color: #1e3c72;
+    background: #d7eefa;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  button:hover {
+    background: #1e3c72;
+    color: #d7eefa;
+    box-shadow: 0 0 15px #d7eefa;
+  }
+
+  /* Smooth transitions for input focus */
+  input:focus, select:focus {
+    box-shadow: 0 0 8px #d7eefa;
+  }
+
+  @media(max-width: 480px) {
+    .container {
+      padding: 2rem 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Book Your Bus Ticket</h1>
+  <p>Fast, easy, and secure bus ticket booking at your fingertips.</p>
+  <form>
+    <label for="from">From:</label>
+    <input type="text" id="from" name="from" placeholder="City or Station" required />
+
+    <label for="to">To:</label>
+    <input type="text" id="to" name="to" placeholder="City or Station" required />
+
+    <label for="depart-date">Departure Date:</label>
+    <input type="date" id="depart-date" name="depart-date" required />
+
+    <label for="return-date">Return Date (Optional):</label>
+    <input type="date" id="return-date" name="return-date" />
+
+    <label for="passengers">Passengers:</label>
+    <select id="passengers" name="passengers" required>
+      <option value="1">1 Passenger</option>
+      <option value="2">2 Passengers</option>
+      <option value="3">3 Passengers</option>
+      <option value="4">4 Passengers</option>
+    </select>
+
+    <button type="submit">Search Buses</button>
+  </form>
+</div>
+
+</body>
+</html>
